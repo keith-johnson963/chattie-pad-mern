@@ -6,25 +6,27 @@ import Comment from './postcomment';
 class Listing extends Component {
   constructor(props) {
     super(props);
-    let userId='';
+    let userId='', onlytext=false;
+    
     if(!props.hasOwnProperty('forall')){
       userId=window.localStorage.getItem("userid");
     } 
+    if(props.hasOwnProperty('onlytext')){
+        onlytext=true;
+    } 
+    
     this.state = {
       userid: userId,
       posts: [],
-      commentShow:'dn'
+      commentShow:'dn',
+      onlytext:onlytext
     };
     this.showComments= this.showComments.bind(this); 
   }
   
-  
    showComments(id){
       this.refs[`comment-${id}`].setAttribute('class','db');
    };
-  
-  
-  
   
   
   componentDidMount() {
